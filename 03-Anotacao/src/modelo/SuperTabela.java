@@ -17,11 +17,16 @@ public abstract class SuperTabela<TypePK> {
 		return this.getClass().getSimpleName().toLowerCase();
 	}
 
-	public Boolean isCamposObrigatoriosPreenchidos(){
-		// 1. utilize a classe de reflexão para determinar
-		// se os compos obrigatórios estão preenchidos
-		// 2. Criar a anotação Tabela(name="dssss") para mudar
-		// o nome da tabela (Ajustar o metodo getTableName pra utilizar a anotação)
-		return true;
-	}
+//	public Boolean isCamposObrigatoriosPreenchidos(){
+//		// 1. utilize a classe de reflexão para determinar
+//		// se os compos obrigatórios estão preenchidos
+//		// 2. Criar a anotação Tabela(name="dssss") para mudar
+//		// o nome da tabela (Ajustar o metodo getTableName pra utilizar a anotação)
+//		return true;
+//	}
+public void isCamposObrigatoriosPreenchidos() {
+	ReflexaoTabela.validarCamposObrigatorios(this); // lança exceção se algo estiver nulo ou vazio
+}
+
+
 }

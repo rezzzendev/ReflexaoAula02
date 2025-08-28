@@ -9,6 +9,39 @@ import anotacao.Campo;
 import modelo.SuperTabela;
 
 public class ReflexaoTabela {
+
+	public static void validarCamposObrigatorios(SuperTabela<?> tab) {
+		validarParametroTab(tab);
+		Class<?> cls = tab.getClass();
+		Field[] atributos = cls.getDeclaredFields();
+
+		for (Field attr : atributos) {
+			if (attr.isAnnotationPresent(Campo.class)) {
+				Campo cmp = attr.getAnnotation(Campo.class);
+				if (cmp.isObrigatorio()) {
+					String getterName = "get" + getUCFirst(attr.getName()); // monta nome do getter
+					try {
+						Method getter = cls.getMethod(getterName);
+						Object valor = getter.invoke(tab); // chama o getter dinamicamente
+
+						if (valor == null || (valor instanceof String && ((String) valor).trim().isEmpty())) {
+							throw new RuntimeException(
+									"Classe " + cls.getSimpleName() + " - Campo obrigatório '"
+											+ attr.getName() + "' não está preenchido!"
+							);
+						}
+					} catch (NoSuchMethodException e) {
+						throw new RuntimeException("O método " + getterName + " não existe na classe " + cls.getSimpleName(), e);
+					} catch (IllegalAccessException | InvocationTargetException e) {
+						throw new RuntimeException("Erro ao invocar o método " + getterName + " na classe " + cls.getSimpleName(), e);
+					}
+				}
+			}
+		}
+	}
+
+
+
 	private static Field getPkField(SuperTabela tab) {
 		validarParametroTab(tab);
 		int numPks = 0;
@@ -63,7 +96,7 @@ public class ReflexaoTabela {
 	}
 	private static Object invokeMethod(SuperTabela tab, String pkMethodName,Object value) {
 		Class<?> cls = tab.getClass();
-		
+
 		Method pkMethod = null;
 		try {
 			if(value==null) {
@@ -73,12 +106,12 @@ public class ReflexaoTabela {
 				pkMethod = cls.getMethod(pkMethodName, value.getClass());
 				return pkMethod.invoke(tab,value);
 			}
-			
+
 		} catch (NoSuchMethodException | SecurityException e) {
 			throw new RuntimeException("A classe: "+cls.getName()+" não possui o metodo: "+pkMethodName+"("+value.getClass().getName()+") com visibilidade pública, ou não existe!");
 		} catch (IllegalAccessException|
-				IllegalArgumentException|
-				InvocationTargetException e) {
+				 IllegalArgumentException|
+				 InvocationTargetException e) {
 			throw new RuntimeException("Houve um erro desconhecido na execução do método:"+cls.getName()+"."+pkMethodName,e);
 		}
 	}
