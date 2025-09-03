@@ -13,9 +13,9 @@ public abstract class SuperTabela<TypePK> {
 	public void setPk(TypePK value) {
 		ReflexaoTabela.setPkValue(this,value);
 	}
-	public String getTableName(){
-		return this.getClass().getSimpleName().toLowerCase();
-	}
+//	public String getTableName(){
+//		return this.getClass().getSimpleName().toLowerCase();
+//	}
 
 //	public Boolean isCamposObrigatoriosPreenchidos(){
 //		// 1. utilize a classe de reflexão para determinar
@@ -24,9 +24,21 @@ public abstract class SuperTabela<TypePK> {
 //		// o nome da tabela (Ajustar o metodo getTableName pra utilizar a anotação)
 //		return true;
 //	}
-public void isCamposObrigatoriosPreenchidos() {
-	ReflexaoTabela.validarCamposObrigatorios(this); // lança exceção se algo estiver nulo ou vazio
-}
+	public void isCamposObrigatoriosPreenchidos() {
+	ReflexaoTabela.validarCamposObrigatorios(this);
+	}
+
+	public String getTableName() {
+		Class<?> clazz = this.getClass();
+
+		if (clazz.isAnnotationPresent(anotacao.Tabela.class)) {
+			anotacao.Tabela tabela = clazz.getAnnotation(anotacao.Tabela.class);
+			return tabela.name();
+		}
+
+		return clazz.getSimpleName().toLowerCase();
+	}
+
 
 
 }

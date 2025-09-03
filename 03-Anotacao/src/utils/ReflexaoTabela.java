@@ -19,10 +19,10 @@ public class ReflexaoTabela {
 			if (attr.isAnnotationPresent(Campo.class)) {
 				Campo cmp = attr.getAnnotation(Campo.class);
 				if (cmp.isObrigatorio()) {
-					String getterName = "get" + getUCFirst(attr.getName()); // monta nome do getter
+					String getterName = "get" + getUCFirst(attr.getName());
 					try {
 						Method getter = cls.getMethod(getterName);
-						Object valor = getter.invoke(tab); // chama o getter dinamicamente
+						Object valor = getter.invoke(tab);
 
 						if (valor == null || (valor instanceof String && ((String) valor).trim().isEmpty())) {
 							throw new RuntimeException(
@@ -47,13 +47,12 @@ public class ReflexaoTabela {
 		int numPks = 0;
 		Field pkField = null;
 		String pkNome = null;
-		// obter metadado do objeto SuperTabela
+
 		Class<?> cls = tab.getClass();
-		// obter nome dos atributos da classe
+
 		Field[] atributos = cls.getDeclaredFields();
 
 
-		// percorrer os atributos procurando pela anotacao @Campo
 		for (Field attr : atributos) {
 			if (attr.isAnnotationPresent(Campo.class)) {
 				Campo cmp = attr.getAnnotation(Campo.class);

@@ -8,13 +8,13 @@ public class TesteTabels {
 	public static void main(String[] args) {
 		Pessoa tab = new Pessoa();
 		tab.setId(10);
-		tab.setNome("teste");
+		tab.setNome("aaa");
 		printTableData(tab);
 		tab.setPk(20);
 		printTableData(tab);
 		Profissional p = new Profissional();
 		p.setCpf(11122233345L);
-		p.setNome("Profissional da alegria");
+		p.setNome("");
 		printTableData(p);
 		p.setCpf(99922233345L);
 		printTableData(p);
@@ -25,8 +25,8 @@ public class TesteTabels {
 		System.out.println("Table Name:" + tab.getTableName());
 		System.out.println("Tabela pknome:" + tab.getPkName());
 		System.out.println("Valor PK:" + tab.getPk());
-		System.out.println("------------------------------");
 		tab.isCamposObrigatoriosPreenchidos();
+		System.out.println("------------------------------");
 
 	}
 }
